@@ -1,0 +1,104 @@
+{
+  "name": "TradeLynq — Invoice Paid (starter)",
+  "meta": {
+    "description": "Teaching flow: verify TradeLynq webhook signature → dedupe → sheet row → team notify, with an error branch. Set credentials (tradelynqWebhookSecret, Google Sheets, Discord webhook URL) after import, replace placeholder IDs, then activate. Docs: ../crashcourse.md"
+  },
+  "nodes": [
+    {
+      "id": "trigger",
+      "name": "Invoice Paid Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "parameters": {
+        "path": "tradelynq-invoice-paid",
+        "httpMethod": "POST",
+        "responseMode": "onReceived",
+        "options": { "rawBody": true }
+      }
+    },
+    {
+      "id": "verify",
+      "name": "Verify Signature + Dedupe",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [220, 0],
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "jsCode": "// 1) Verify X-TradeLynq-Signature: t=<unix>,v1=<hmac-sha256(secret, t + '.' + rawBody)>\nconst crypto = require('crypto');\nconst headers = $json.headers || {};\nconst sig = headers['x-tradelynq-signature'] || '';\nconst parts = Object.fromEntries(sig.split(',').map(p => p.split('=')));\nconst secret = 'REPLACE_WITH_CREDENTIAL_REFERENCE'; // move to n8n Credentials before activating\nconst raw = $json.rawBody ? $json.rawBody.toString() : JSON.stringify($json.body);\nconst expected = crypto.createHmac('sha256', secret).update(`${parts.t}.${raw}`).digest('hex');\nconst fresh = Math.abs(Date.now() / 1000 - Number(parts.t)) < 300;\nif (!fresh || parts.v1 !== expected) throw new Error('Invalid or stale signature — dropped');\n\n// 2) Dedupe on delivery id (webhook retries reuse it)\nconst body = typeof $json.body === 'string' ? JSON.parse($json.body) : $json.body;\nconst staticData = $getWorkflowStaticData('global');\nstaticData.seen = staticData.seen || {};\nif (staticData.seen[body.id]) throw new Error(`Duplicate delivery ${body.id} — dropped`);\nstaticData.seen[body.id] = Date.now();\n\nreturn [{ json: { event: body.event, invoice: body.data, delivery_id: body.id } }];"
+      }
+    },
+    {
+      "id": "sheet",
+      "name": "Append to Revenue Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [460, -80],
+      "parameters": {
+        "operation": "append",
+        "documentId": "REPLACE_WITH_SHEET_ID",
+        "sheetName": "Revenue",
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $json.invoice.paid_at }}",
+            "Invoice": "={{ $json.invoice.invoice_number }}",
+            "Total TTD": "={{ $json.invoice.total }}",
+            "Job": "={{ $json.invoice.job_id }}"
+          }
+        }
+      }
+    },
+    {
+      "id": "notify",
+      "name": "Team Notify (Discord)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [700, -80],
+      "parameters": {
+        "method": "POST",
+        "url": "REPLACE_WITH_DISCORD_WEBHOOK_URL",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "content",
+              "value": "=Invoice {{ $json.invoice.invoice_number }} paid — TTD ${{ $json.invoice.total }}."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "errorNotify",
+      "name": "Error Branch → Ops Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [460, 140],
+      "parameters": {
+        "method": "POST",
+        "url": "REPLACE_WITH_DISCORD_WEBHOOK_URL",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "content",
+              "value": "=Invoice-paid flow error: {{ $json.error?.message || 'unknown' }} (delivery {{ $json.delivery_id || 'n/a' }})"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Invoice Paid Webhook": { "main": [[{ "node": "Verify Signature + Dedupe", "type": "main", "index": 0 }]] },
+    "Verify Signature + Dedupe": {
+      "main": [
+        [{ "node": "Append to Revenue Sheet", "type": "main", "index": 0 }],
+        [{ "node": "Error Branch → Ops Alert", "type": "main", "index": 0 }]
+      ]
+    },
+    "Append to Revenue Sheet": { "main": [[{ "node": "Team Notify (Discord)", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}
