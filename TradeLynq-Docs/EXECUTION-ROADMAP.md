@@ -17,6 +17,7 @@ TradeLynq (built by Trinovata) is a professional-services marketplace for Trinid
 | **The Master Document** | `docs/master/` (13 chapters + index) | The stakeholder book: business model, product, architecture, data, APIs, design, operations, team, roadmap, glossary, **Money Map** | …are an investor, new team member, or need the authoritative "what is this?" |
 | **V2 Build Plan** | `docs/v2/` (17 chapters) | The execution blueprint: north star, design system (+R2 direction), page-by-page specs for public/customer/professional/admin/mobile, flow state machines, backend plan, quality gates, phased roadmap, decisions register, analytics doctrine, ads platform, registration service, community-feed concept | …are building anything, or deciding what gets built |
 | **Detail layer** | `docs/v2/details/` (15 files, in progress) | The deepest tier: verbatim copy decks, API request/response examples, admin permission matrix, component prop APIs, full analytics dictionary, motion implementation, backend process specs | …are implementing (human or AI) and want exactly what to type |
+| **Rebuild Playbook** | `docs/REBUILD-PLAYBOOK.md` | The S-numbered build script: empty repo → launched platform (dev + business tracks); its own tracker | …are executing the full rebuild |
 | This file | `docs/EXECUTION-ROADMAP.md` | The map of all of it + the plan | …are anyone, first |
 
 **Reading paths:** Developer day one → this file → `master/01` → `v2/01` → `v2/02` → your surface chapter → `details/`. Investor → `master/01–03, 11, 13`. Designer → `v2/01, 02, 02A, 03`. Ops → `master/09` → `v2/06`.
@@ -36,9 +37,8 @@ TradeLynq (built by Trinovata) is a professional-services marketplace for Trinid
 
 ## 4. The game plan — stages, milestones, benchmarks
 
-### Stage A — Finish the detail layer *(now → 24 July · incremental, AI-executed)*
-15 files, **5 done (all five copy decks — every string on every screen across public, customer, professional, admin, and both mobile apps), 10 remaining**, each a self-contained increment runnable by one AI session — definitions and live status in **[`docs/v2/details/TASKS.md`](v2/details/TASKS.md)**, standing instructions in **[`AUTHORING-BRIEF.md`](v2/details/AUTHORING-BRIEF.md)**. Priority order for the rest: backend-processes → analytics-events → admin-permissions → the four API packs → components ×2 → motion → two verification passes.
-**Benchmark:** all 15 files exist, both verification passes green, flags triaged into §7. *Constraint: subagent fleets are blocked by the Claude spend limit until it resets/raises — increments run one at a time (Opus/Sonnet per the TASKS model column), or inline in a single session.*
+### Stage A — Detail layer ✅ **COMPLETE (19 July 2026)**
+All **15 files authored** (five copy decks, four API packs, admin permissions, analytics dictionary, both component files, motion implementation, backend processes) + both verification passes run (lexicon: clean; consistency: one taxonomy-list fix) + flags triaged into §7. Tracker: [`docs/v2/details/TASKS.md`](v2/details/TASKS.md); folder guide: [`details/README.md`](v2/details/README.md). The tier now fully backs the [REBUILD-PLAYBOOK](REBUILD-PLAYBOOK.md) (S074's dependency cleared).
 
 ### Stage B — Beta *(22–30 July · the whole team)*
 Beta data collection 22–23 July (50 testers, EAS preview builds included) → triage daily → analysis complete 30 July → findings become the launch punch list. **Benchmark:** every golden path exercised by real testers; punch list written; nothing new enters scope except fixes.
@@ -87,6 +87,14 @@ The `copy-customer.md` author verified every string against the live code and fl
 - **V2 build items confirmed** (specs stand, code catches up): customer cancel-request action; quote accept/decline embedded in enquiry detail (API exists); review photo upload; Appearance card in settings; role-grace copy in days; verification links point at `/settings/verify`.
 - **Copy adoptions:** the softer moderation line ("published after a quick check by our team"); "Selfie" over "Biometric selfie"; "Customer" replaces residual "client"; the home-greeting emoji is removed (anti-slop covenant).
 - **Recorded, no action:** KYC legacy `pending` status treated as `not_required` in copy; storage path phrasing corrected (`kyc/{userId}/…` inside the `kyc-documents` bucket); the 8 canned KYC rejection reasons in the deck are new standard copy for admins.
+
+**From `copy-mobile.md` §16 (F1–F8, triaged 19 Jul):**
+- **Build-blocking correction adopted:** the two apps use different deep-link schemes (`tradelynq` customer, `tradelynqbusiness` business — from each `app.json`); chapter 07's single-scheme shorthand is superseded; every business push/link targets `tradelynqbusiness://` (F1 — now normative in `details/motion-implementation.md` and the push spec).
+- **V2 builds confirmed:** push registration not yet implemented (F2); `device_push_tokens`/`notification_preferences` are new schema (F3); no offline handling exists yet (F4); enquiry *detail* screens are new (lists only today, F7); notification-settings screen is new (F6).
+- **Fix on sight:** shipped customer Home renders placeholder copy + a hardcoded featured card (F5) — replaced by the deck's §3.1 copy in the rebuild.
+- **Self-corrected in the deck:** Apple keyword field over the 100-char cap; trimmed version provided (F8).
+
+**From `copy-public.md` / `copy-professional.md` / `copy-admin.md`:** these decks carry their code-vs-spec findings **inline** as `(current)` / `(V2)` markers on individual strings rather than a flags section (their structured returns were lost to the spend-limit failure; the files survived complete). Treat every `(V2)`-marked string as a build item and every `(current)` as verified-against-code — no separate harvest needed; the markers travel with the copy.
 
 Future detail files append their triaged flags here — this section is the living ledger of spec-vs-reality until V2 ships.
 

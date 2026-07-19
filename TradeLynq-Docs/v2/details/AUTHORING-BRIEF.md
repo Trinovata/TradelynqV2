@@ -20,7 +20,7 @@ The deepest documentation tier of the TradeLynq V2 Build Plan — copy decks, AP
 - **Mobile apps launch with the platform** (7 Sept 2026). **Admin** lives on its own origin (`admin.tradelynq.tech`) with Owner vs Employee-admin RBAC (`docs/v2/06-ADMIN-CONSOLE.md` §6.13).
 - **Reviews:** star distribution shown from the first approved review; headline average at 3+ approved; a negative-review dispute loop exists (professional disputes → reviewer contacted → stands/removed/revised).
 - **Status→colour law (fixed):** pending = amber · active/accepted = accent · completed/verified/paid = emerald · declined/cancelled/overdue = red · draft/neutral/converted = slate.
-- **Error taxonomy** (`docs/v2/09-BACKEND-PLATFORM.md` §9.1) — the only codes: UNAUTHENTICATED, FORBIDDEN_ROLE, TIER_UPGRADE_REQUIRED, LEGAL_ACCEPTANCE_REQUIRED, KYC_REQUIRED, INVALID_INPUT, NOT_FOUND, CONFLICT_STATE, DUPLICATE, RATE_LIMITED, INSUFFICIENT_CREDITS, INTERNAL.
+- **Error taxonomy** (`docs/v2/09-BACKEND-PLATFORM.md` §9.1) — the only codes: UNAUTHENTICATED, FORBIDDEN_ROLE, TIER_UPGRADE_REQUIRED, LEGAL_ACCEPTANCE_REQUIRED, KYC_REQUIRED, INVALID_INPUT, NOT_FOUND, CONFLICT_STATE, DUPLICATE, RATE_LIMITED, INSUFFICIENT_CREDITS, PAYMENT_REQUIRED, INTERNAL.
 - **Motion:** reference catalogue IDs M1–M16 from `docs/v2/02-DESIGN-SYSTEM.md` §2.4 only.
 - **Content limits (reconciled 17 July 2026, D54):** testimonial 20–600 chars; enquiry description 20–1,000 chars (the code's limits are canonical; chapters citing 2,000 are superseded).
 

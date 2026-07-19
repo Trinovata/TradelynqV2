@@ -17,12 +17,12 @@
 | 9 | api-admin-cron.md | Fable | ✅ Done 17 Jul 2026 (route→capability migration checklist + cron table; 4 flags) |
 | 10 | admin-permissions.md | Opus/Fable | ✅ Done 17 Jul 2026 (Fable, complete; matrix + admin_roles schema + presets + acceptance) |
 | 11 | components-primitives.md | Opus | ⬜ priority 8 — parts A/B |
-| 12 | components-patterns.md | Opus | ⬜ priority 9 |
+| 12 | components-patterns.md | Fable | ✅ Done 19 Jul 2026 (12 patterns, unified ProfessionalCard view-model, gate-rendering contract, crossover pricing display; 4 flags) |
 | 13 | analytics-events.md | Opus/Fable | ✅ Done 17 Jul 2026 (Fable, complete; 4 flags — 2 addendum events, q-text exception, logActivity migration map) |
-| 14 | motion-implementation.md | Opus | ⬜ priority 10 |
+| 14 | motion-implementation.md | Fable | ✅ Done 19 Jul 2026 (lib/motion.ts in full, M1–M16 CSS/RN, Field lifecycle, deletion list; 4 flags) |
 | 15 | backend-processes.md | Opus/Fable | ✅ Done 17 Jul 2026 (Fable, complete in one session; 5 flags — new-schema list, cron consolidation, annual-crossover footnote) |
-| V1 | Verify: lexicon pass over all files | Sonnet | ⬜ (after ≥5 files) |
-| V2 | Verify: consistency pass over all files | Opus | ⬜ (after all 15) |
+| V1 | Verify: lexicon pass over all files | Fable | ✅ 19 Jul 2026 — clean (log in docs/PROGRAM-WRAP-UP.md) |
+| V2 | Verify: consistency pass over all files | Fable | ✅ 19 Jul 2026 — one brief fix (PAYMENT_REQUIRED); canonical facts consistent |
 
 ## Execution policy (set 17 July 2026 — Gregg's completion-first directive)
 

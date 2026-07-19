@@ -29,6 +29,7 @@ Authored 16 July 2026 · Lives at `docs/v2/` · Companion to [The Master Documen
 | 14 | [Ads Platform](14-ADS-PLATFORM.md) | Inventory map, Registered-Business self-serve, creative standards, serving rules, the staged path to managed advertising |
 | 15 | [Registration Service](15-REGISTRATION-SERVICE.md) | The formalisation pipeline: T&T registry intake, case state machine, partner interface, pricing logic, subsidy strategy |
 | 16 | [Community Feed Concept](16-COMMUNITY-FEED-CONCEPT.md) | The H2 social layer: concept design, go/no-go criteria, and what gets built now so it lands on ready rails |
+| 17 | [Infrastructure Blueprint](17-INFRASTRUCTURE-BLUEPRINT.md) | The foundation doctrine: stack verdict, hosting/data decisions, database laws + graduation thresholds, launch bulletproofing, the define-then-build process, and co-founder recommendations RP1–RP6 |
 
 ## How to use this plan
 
